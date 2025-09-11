@@ -14,15 +14,12 @@ import { Subscription } from 'rxjs';
       <nav class="links">
         <!-- Not logged in -->
         <ng-container *ngIf="!currentUser">
-          <a routerLink="/explore">Browse Classes</a>
-          <a routerLink="/mentors">Browse Mentors</a>
           <a routerLink="/login">Login</a>
           <a routerLink="/register">Register</a>
         </ng-container>
 
         <!-- Logged in as USER -->
         <ng-container *ngIf="currentUser && currentUser.role === 'USER'">
-          <a routerLink="/">Home</a>
           <a routerLink="/explore">All Classes</a>
           <a routerLink="/mentors">Mentors</a>
           <span class="user-info">Welcome, {{ currentUser.name }}</span>
@@ -31,7 +28,7 @@ import { Subscription } from 'rxjs';
 
         <!-- Logged in as MENTOR -->
         <ng-container *ngIf="currentUser && currentUser.role === 'MENTOR'">
-          <a routerLink="/">Home</a>
+          <a routerLink="/mentor-dashboard">My Dashboard</a>
           <a routerLink="/explore">Browse Classes</a>
           <a routerLink="/mentor-details">My Profile</a>
           <span class="user-info">Welcome, {{ currentUser.name }}</span>
@@ -41,9 +38,6 @@ import { Subscription } from 'rxjs';
         <!-- Logged in as ADMIN -->
         <ng-container *ngIf="currentUser && currentUser.role === 'ADMIN'">
           <a routerLink="/dashboard">Dashboard</a>
-          <a routerLink="/manage-users">Manage Users</a>
-          <a routerLink="/manage-classes">Manage Classes</a>
-          <a routerLink="/manage-mentors">Manage Mentors</a>
           <span class="user-info">Welcome, {{ currentUser.name }}</span>
           <button class="logout-btn" (click)="logout()">Logout</button>
         </ng-container>

@@ -445,15 +445,18 @@ export class AdminDashboardComponent implements OnInit {
 
   loadUsers(): void {
     // Mock data for now - replace with actual API call when backend is ready
-    this.users = [
-      { id: '1', name: 'John Doe', email: 'john@example.com', role: 'USER' },
-      { id: '2', name: 'Jane Smith', email: 'jane@example.com', role: 'MENTOR' },
-      { id: '3', name: 'Admin User', email: 'admin@hobby.com', role: 'ADMIN' },
-      { id: '4', name: 'Bob Wilson', email: 'bob@example.com', role: 'USER' },
-      { id: '5', name: 'Alice Brown', email: 'alice@example.com', role: 'MENTOR' },
-      { id: '6', name: 'Charlie Davis', email: 'charlie@example.com', role: 'USER' },
-      { id: '7', name: 'Diana Miller', email: 'diana@example.com', role: 'MENTOR' }
-    ];
+    this.users = [];
+    
+    // Commented out dummy users - uncomment if needed for testing
+    // this.users = [
+    //   { id: '1', name: 'John Doe', email: 'john@example.com', role: 'USER' },
+    //   { id: '2', name: 'Jane Smith', email: 'jane@example.com', role: 'MENTOR' },
+    //   { id: '3', name: 'Admin User', email: 'admin@hobby.com', role: 'ADMIN' },
+    //   { id: '4', name: 'Bob Wilson', email: 'bob@example.com', role: 'USER' },
+    //   { id: '5', name: 'Alice Brown', email: 'alice@example.com', role: 'MENTOR' },
+    //   { id: '6', name: 'Charlie Davis', email: 'charlie@example.com', role: 'USER' },
+    //   { id: '7', name: 'Diana Miller', email: 'diana@example.com', role: 'MENTOR' }
+    // ];
     
     // Uncomment this when Spring Boot backend is ready:
     // this.dataService.getAllUsers().subscribe({
